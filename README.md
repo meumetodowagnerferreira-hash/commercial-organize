@@ -53,7 +53,7 @@ Siga estes passos para deixar online com seu próprio link:
 
 ## Suporte
 
-Trocas de cores, adicionar logo ou customizar? Entre em contato!
+Quer trocar cores, adicionar logo ou customizar? Entre em contato!
 
 ---
 
