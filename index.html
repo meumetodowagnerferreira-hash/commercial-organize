@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commercial Organize - Dashboard de Vendas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00BCD4;
+            --primary-light: #E0F7FA;
+            --primary-dark: #0097A7;
+            --success: #26C281;
+            --success-light: #D4EDDA;
+            --warning: #F59E0B;
+            --warning-light: #FEF3C7;
+            --text-primary: #1A2332;
+            --text-secondary: #4B5563;
+            --border: #D1D5DB;
+            --surface-1: #F8FAFB;
+            --surface-2: #FFFFFF;
+            --dark-bg: #0F172A;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --primary: #4DD0E1;
+                --primary-light: #004D5C;
+                --primary-dark: #00838F;
+                --success: #66BB6A;
+                --success-light: #1B5E20;
+                --warning: #FFA726;
+                --warning-light: #E65100;
+                --text-primary: #ECEFF1;
+                --text-secondary: #B0BEC5;
+                --border: #37474F;
+                --surface-1: #263238;
+                --surface-2: #37474F;
+            }
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--surface-1);
+            color: var(--text-primary);
+            padding: 16px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 32px;
+            text-align: center;
+            padding: 24px 16px;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            border-radius: 16px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 188, 212, 0.15);
+        }
+
+        .logo-header {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.9;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .data-hoje {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        section {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        input[type="number"],
+        input[type="text"],
+        select {
+            flex: 1;
+            min-width: 100px;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            background: var(--surface-1);
+            color: var(--text-primary);
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 188, 212, 0.1);
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0, 188, 212, 0.25);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 188, 212, 0.35);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button.secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            box-shadow: none;
+        }
+
+        button.secondary:hover {
+            background: var(--primary-light);
+        }
+
+        button.danger {
+            background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
+        }
+
+        button.danger:hover {
+            box-shadow: 0 6px 16px rgba(239, 68, 68, 0.35);
+        }
+
+        .metricas {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .metrica {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid var(--primary-light);
+            box-shadow: 0 4px 12px rgba(0, 188, 212, 0.08);
+            transition: all 0.3s;
+        }
+
+        .metrica:hover {
+            border-color: var(--primary);
+            box-shadow: 0 8px 20px rgba(0, 188, 212, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .metrica label {
+            display: block;
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .metrica value {
+            display: block;
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .metrica.success {
+            border-color: rgba(38, 194, 129, 0.2);
+        }
+
+        .metrica.success label {
+            color: var(--success);
+        }
+
+        .metrica.success value {
+            color: var(--success);
+        }
+
+        .metrica.success:hover {
+            border-color: var(--success);
+            box-shadow: 0 8px 20px rgba(38, 194, 129, 0.15);
+        }
+
+        .metrica.warning {
+            border-color: rgba(245, 158, 11, 0.2);
+        }
+
+        .metrica.warning label {
+            color: var(--warning);
+        }
+
+        .metrica.warning value {
+            color: var(--warning);
+        }
+
+        .metrica.warning:hover {
+            border-color: var(--warning);
+            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.15);
+        }
+
+        .taxa-conversao {
+            background: var(--surface-1);
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            text-align: center;
+            margin-top: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .taxa-label {
+            color: var(--text-secondary);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .taxa-valor {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .historico-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        .historico-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-tipo {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 11px;
+            text-transform: uppercase;
+        }
+
+        .tipo-abordado {
+            background: rgba(0, 188, 212, 0.1);
+            color: var(--primary);
+        }
+
+        .tipo-conta {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+
+        .tipo-venda {
+            background: rgba(38, 194, 129, 0.1);
+            color: var(--success);
+        }
+
+        .item-info {
+            flex: 1;
+            margin-left: 12px;
+        }
+
+        .item-hora {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .item-valor {
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .botoes-acao {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        button.secondary {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .vazio {
+            text-align: center;
+            padding: 24px;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .badge-meta {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 480px) {
+            .metricas {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            button {
+                width: 100%;
+            }
+
+            .input-group {
+                flex-direction: column;
+            }
+
+            input[type="number"],
+            input[type="text"] {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-header">🚀 COMMERCIAL ORGANIZE</div>
+            <h1>Dashboard de Vendas</h1>
+            <div class="data-hoje" id="dataHoje"></div>
+        </header>
+
+        <!-- Seção de Entrada Rápida -->
+        <section>
+            <div class="section-title">⚡ Registrar Movimento</div>
+
+            <div class="input-group">
+                <select id="tipoMovimento">
+                    <option value="abordado">Cliente Abordado</option>
+                    <option value="conta">Conta Aberta</option>
+                    <option value="venda">Venda Fechada</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <input type="text" id="nomePessoa" placeholder="Nome do cliente">
+                <input type="number" id="valorMovimento" placeholder="Valor (opcional)">
+            </div>
+
+            <button onclick="registrarMovimento()">✓ Registrar</button>
+        </section>
+
+        <!-- Dashboard de Métricas -->
+        <section>
+            <div class="section-title">📈 Métricas do Dia</div>
+
+            <div class="metricas">
+                <div class="metrica">
+                    <label>Clientes Abordados</label>
+                    <value id="totalAbordados">0</value>
+                </div>
+                <div class="metrica warning">
+                    <label>Contas Abertas</label>
+                    <value id="totalContas">0</value>
+                </div>
+                <div class="metrica success">
+                    <label>Vendas Fechadas</label>
+                    <value id="totalVendas">0</value>
+                </div>
+                <div class="metrica success">
+                    <label>Faturamento</label>
+                    <value id="totalFaturamento">R$ 0</value>
+                </div>
+            </div>
+
+            <div class="taxa-conversao">
+                <span class="taxa-label">Taxa de Conversão</span>
+                <span class="taxa-valor" id="taxaConversao">0%</span>
+                <span class="taxa-label" style="margin-top: 8px;">Abordados → Vendas</span>
+            </div>
+        </section>
+
+        <!-- Histórico do Dia -->
+        <section>
+            <div class="section-title">📋 Histórico de Hoje</div>
+            <div id="historico" class="vazio">Nenhum registro ainda. Comece a registrar!</div>
+        </section>
+
+        <!-- Ações -->
+        <section>
+            <div class="botoes-acao">
+                <button class="secondary" onclick="exportarExcel()">📥 Exportar Excel</button>
+                <button class="secondary danger" onclick="limparDados()">🗑️ Limpar Dados</button>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        let dadosGlobais = [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            atualizarData();
+            carregarDados();
+            atualizarDashboard();
+        });
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => {
+                atualizarData();
+                carregarDados();
+                atualizarDashboard();
+            });
+        } else {
+            atualizarData();
+            carregarDados();
+            atualizarDashboard();
+        }
+
+        function atualizarData() {
+            const hoje = new Date();
+            const opcoes = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const dataFormatada = hoje.toLocaleDateString('pt-BR', opcoes);
+            const elemento = document.getElementById('dataHoje');
+            if (elemento) {
+                elemento.textContent =
+                    dataFormatada.charAt(0).toUpperCase() + dataFormatada.slice(1);
+            }
+        }
+
+        function registrarMovimento() {
+            try {
+                const tipoEl = document.getElementById('tipoMovimento');
+                const nomeEl = document.getElementById('nomePessoa');
+                const valorEl = document.getElementById('valorMovimento');
+
+                if (!tipoEl || !nomeEl || !valorEl) {
+                    console.error('Elementos não encontrados');
+                    return;
+                }
+
+                const tipo = tipoEl.value;
+                const nome = nomeEl.value;
+                const valor = parseFloat(valorEl.value) || 0;
+
+                if (!nome.trim()) {
+                    alert('Por favor, digite o nome do cliente');
+                    return;
+                }
+
+                const movimento = {
+                    id: Date.now(),
+                    tipo,
+                    nome,
+                    valor,
+                    hora: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+                };
+
+                dadosGlobais.push(movimento);
+                salvarDados(dadosGlobais);
+
+                nomeEl.value = '';
+                valorEl.value = '';
+                tipoEl.value = 'abordado';
+
+                atualizarDashboard();
+            } catch (e) {
+                console.error('Erro ao registrar:', e);
+                alert('Erro ao registrar. Verifique o console.');
+            }
+        }
+
+        function atualizarDashboard() {
+            const dados = obterDados();
+
+            const abordados = dados.filter(d => d.tipo === 'abordado').length;
+            const contas = dados.filter(d => d.tipo === 'conta').length;
+            const vendas = dados.filter(d => d.tipo === 'venda').length;
+            const faturamento = dados
+                .filter(d => d.tipo === 'venda')
+                .reduce((sum, d) => sum + d.valor, 0);
+
+            document.getElementById('totalAbordados').textContent = abordados;
+            document.getElementById('totalContas').textContent = contas;
+            document.getElementById('totalVendas').textContent = vendas;
+            document.getElementById('totalFaturamento').textContent =
+                `R$ ${faturamento.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+            const taxa = abordados > 0 ? Math.round((vendas / abordados) * 100) : 0;
+            document.getElementById('taxaConversao').textContent = `${taxa}%`;
+
+            atualizarHistorico(dados);
+        }
+
+        function atualizarHistorico(dados) {
+            const container = document.getElementById('historico');
+
+            if (dados.length === 0) {
+                container.innerHTML = '<div class="vazio">Nenhum registro ainda. Comece a registrar!</div>';
+                return;
+            }
+
+            const dadosOrdenados = [...dados].reverse();
+
+            container.innerHTML = dadosOrdenados.map(item => {
+                const tipoClass = `tipo-${item.tipo}`;
+                const tipoLabel = {
+                    abordado: '👤 Abordado',
+                    conta: '📞 Conta',
+                    venda: '✓ Venda'
+                }[item.tipo];
+
+                return `
+                    <div class="historico-item">
+                        <div>
+                            <span class="item-tipo ${tipoClass}">${tipoLabel}</span>
+                            <div class="item-info">
+                                <div>${item.nome}</div>
+                                <div class="item-hora">${item.hora}</div>
+                            </div>
+                        </div>
+                        <div class="item-valor">
+                            ${item.valor > 0 ? `R$ ${item.valor.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function exportarExcel() {
+            const dados = obterDados();
+
+            if (dados.length === 0) {
+                alert('Nenhum dado para exportar!');
+                return;
+            }
+
+            const hoje = new Date().toLocaleDateString('pt-BR');
+            let csv = 'Tipo,Nome,Valor,Hora\n';
+
+            dados.forEach(item => {
+                csv += `${item.tipo},${item.nome},${item.valor},${item.hora}\n`;
+            });
+
+            const elemento = document.createElement('a');
+            elemento.setAttribute('href', 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv));
+            elemento.setAttribute('download', `comercial-${hoje}.csv`);
+            elemento.style.display = 'none';
+            document.body.appendChild(elemento);
+            elemento.click();
+            document.body.removeChild(elemento);
+
+            alert('✓ Dados exportados com sucesso!');
+        }
+
+        function limparDados() {
+            if (confirm('Tem certeza que deseja limpar todos os dados de hoje?')) {
+                dadosGlobais = [];
+                localStorage.removeItem('dados-comercial-' + new Date().toLocaleDateString('pt-BR'));
+                atualizarDashboard();
+                alert('✓ Dados limpos!');
+            }
+        }
+
+        function obterDados() {
+            return dadosGlobais;
+        }
+
+        function salvarDados(dados) {
+            try {
+                const chave = 'dados-comercial-' + new Date().toLocaleDateString('pt-BR');
+                if (typeof(Storage) !== 'undefined') {
+                    localStorage.setItem(chave, JSON.stringify(dados));
+                }
+            } catch (e) {
+                console.warn('Não foi possível salvar no localStorage:', e);
+            }
+        }
+
+        function carregarDados() {
+            try {
+                const chave = 'dados-comercial-' + new Date().toLocaleDateString('pt-BR');
+                if (typeof(Storage) !== 'undefined') {
+                    const dados = localStorage.getItem(chave);
+                    if (dados) {
+                        dadosGlobais = JSON.parse(dados);
+                    }
+                }
+            } catch (e) {
+                console.warn('Não foi possível carregar do localStorage:', e);
+            }
+        }
+
+        document.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                registrarMovimento();
+            }
+        });
+    </script>
+</body>
+</html>
